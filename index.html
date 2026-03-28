@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>3 Años Juntos ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 3em;
+    }
+
+    .btn {
+      background: #fff;
+      color: #ff4b5c;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff4b5c;
+      color: #fff;
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+
+    /* CARRUSEL (ARREGLADO) */
+    .carousel {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transform: scale(1.1);
+      transition: opacity 1s ease, transform 2s ease;
+    }
+
+    .carousel img.active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 1;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    .contador {
+      font-size: 1.5em;
+      margin-top: 20px;
+    }
+
+    iframe {
+      margin-top: 20px;
+      border-radius: 15px;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Feliz 3 Años Mi Amor ❤️</h1>
+  <p>Desde que llegaste a mi vida, todo es mejor ANAHISITA...</p>
+
+  <div class="contador" id="contador"></div>
+
+  <button class="btn" onclick="mostrarTodo()">Haz clic aquí 💌</button>
+
+  <div id="contenido" class="hidden">
+    <p>
+      Han sido los mejores 3 años de mi vida 💖<br>
+      Gracias por cada momento, cada risa y cada abrazo.
+    </p>
+
+    <!-- CARRUSEL DE FOTOS -->
+    <div class="carousel" id="carousel">
+      <img src="fotos/foto1.jpeg" class="active">
+      <img src="fotos/foto2.jpeg">
+      <img src="fotos/foto3.jpeg">
+      <img src="fotos/foto4.jpeg">
+      <img src="fotos/foto5.jpeg">
+      <img src="fotos/foto6.jpeg">
+      <img src="fotos/foto7.jpeg">
+      <img src="fotos/foto8.jpeg">
+      <img src="fotos/foto9.jpeg">
+      <img src="fotos/foto10.jpeg">
+      <img src="fotos/foto11.jpeg">
+      <img src="fotos/foto12.jpeg">
+      <img src="fotos/foto13.jpeg">
+      <img src="fotos/foto14.jpeg">
+      <img src="fotos/foto15.jpeg">
+      <img src="fotos/foto16.jpeg">
+      <img src="fotos/foto17.jpeg">
+      <img src="fotos/foto18.jpeg">
+      <img src="fotos/foto19.jpeg">
+      <img src="fotos/foto20.jpeg">
+      <img src="fotos/foto21.jpeg">
+      <img src="fotos/foto22.jpeg">
+      <img src="fotos/foto23.jpeg">
+    </div>
+
+    <button class="btn" onclick="carta()">Carta especial 💌</button>
+
+    <div id="carta" class="hidden">
+  <p>
+    Hoy celebramos 3 años juntos… y aún me cuesta creer todo lo que hemos vivido.<br><br>
+
+    Han sido 3 años llenos de momentos hermosos, risas, locuras, días buenos y también días difíciles… pero siempre juntos, y eso es lo que realmente importa.<br><br>
+
+    Contigo aprendí que el amor no es perfecto, pero sí es verdadero cuando se cuida, se respeta y se elige todos los días.<br><br>
+
+    Gracias por estar a mi lado, por apoyarme en mis momentos complicados, por hacerme reír cuando más lo necesito y por ser esa persona con la que puedo ser yo mismo sin miedo.<br><br>
+
+    Eres alguien muy especial para mí… alguien que llegó a mi vida y la cambió completamente.<br><br>
+
+    Me encanta todo de nosotros: nuestras conversaciones, nuestras tonterías, nuestros planes… incluso esas pequeñas discusiones que al final nos hacen más fuertes. Porque contigo, todo tiene sentido.<br><br>
+
+    No sé qué nos depare el futuro, pero sí sé que quiero seguir construyéndolo contigo, paso a paso, día a día. Quiero más recuerdos, más aventuras y muchos más aniversarios a tu lado.<br><br>
+
+    Felices 3 años, mi amor ❤️<br>
+    Gracias por todo… y por todo lo que aún nos falta vivir juntos.
+  </p>
+</div>
+  </div>
+
+</div>
+
+<!-- AUDIO DE FONDO -->
+<audio id="musica" loop>
+  <source src="musica/romantica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function mostrarTodo() {
+    document.getElementById('contenido').style.display = 'block';
+
+    const audio = document.getElementById('musica');
+    if (audio) {
+      audio.play().catch(() => {});
+    }
+  }
+
+  function carta() {
+    document.getElementById('carta').style.display = 'block';
+  }
+
+  // CONTADOR
+  const inicio = new Date("2023-03-27");
+  const hoy = new Date();
+  const diferencia = hoy - inicio;
+  const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+  document.getElementById("contador").innerText = `Llevamos ${dias} días juntos ❤️`;
+
+  // CARRUSEL AUTOMÁTICO
+  let index = 0;
+  const images = document.querySelectorAll('#carousel img');
+
+  setInterval(() => {
+    images[index].classList.remove('active');
+    index = (index + 1) % images.length;
+    images[index].classList.add('active');
+  }, 2000);
+
+  // LLUVIA DE CORAZONES
+  function crearCorazon() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+
+  setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
